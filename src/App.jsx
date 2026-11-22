@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route }
 
 import HomePage from "./pages/HomePage";
 import RoomsPage from "./pages/RoomsPage";
+import RoomDetailsPage from "./pages/RoomDetailsPage";
 
 function App() {
 
@@ -20,6 +21,8 @@ function App() {
                     path="/rooms"
                     element={<RoomsPage />}
                 />
+
+                <Route path="/rooms/:id" element={<RoomDetailsPage />} />
 
 
             </Routes>
