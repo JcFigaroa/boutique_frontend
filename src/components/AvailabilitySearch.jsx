@@ -2,31 +2,31 @@
 
 import { useState } from "react";
 
-function AvailabilitySearch({ onSearch }) {
-  const [checkIn, setCheckIn] = useState("");
-  const [checkOut, setCheckOut] = useState("");
+function AvailabilitySearch({ onSearch, initialCheckIn = "", initialCheckOut = "" }) {
+  const [checkIn, setCheckIn] = useState(initialCheckIn);
+  const [checkOut, setCheckOut] = useState(initialCheckOut);
   const [error, setError] = useState("");
 
   const handleSearch = () => {
-    // if (!checkIn || !checkOut) {
-    //   setError("Please select both dates.");
-    //   return;
-    // }
+    if (!checkIn || !checkOut) {
+      setError("Please select both dates.");
+      return;
+    }
 
-    // if (checkIn >= checkOut) {
-    //   setError("Check-out date must be after check-in date.");
-    //   return;
-    // }
+    if (checkIn >= checkOut) {
+      setError("Check-out date must be after check-in date.");
+      return;
+    }
 
     setError("");
     onSearch(checkIn, checkOut);
   };
 
   const inputClass =
-    "w-full rounded-xl border border-[#533416]/30 bg-[#fcf7f0] px-4 py-3 text-[#533416] focus:border-[#607938] focus:outline-none focus:ring-2 focus:ring-[#607938]/30";
+    "w-full rounded-xl border border-[#533416]/30 bg-[#EEDFC7] px-4 py-3 text-[#533416] focus:border-[#607938] focus:outline-none focus:ring-2 focus:ring-[#607938]/30";
 
   return (
-    <div className="mb-6 rounded-3xl border border-[#533416]/15 bg-[#fcf7f0] p-6 shadow-lg">
+    <div className="mb-6 rounded-3xl border border-[#533416]/15 bg-[#EEDFC7] p-6 shadow-lg">
       <h4 className="mb-5 text-2xl font-bold text-[#533416]">
         Search Available Rooms
       </h4>
