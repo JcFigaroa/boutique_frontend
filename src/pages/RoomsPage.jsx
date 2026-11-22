@@ -1,60 +1,41 @@
+// pages/RoomsPage.jsx
+
 import { useEffect, useState } from "react";
 
 import RoomList from "../components/RoomList";
 import AvailabilitySearch from "../components/AvailabilitySearch";
-
-import { getAllRooms }
-    from "../api/roomApi";
-
-import { getAvailableRooms }
-    from "../api/bookingApi";
+import Navbar from "../components/Homepage/Navbar";
+import { getAllRooms, searchAvailableRooms } from "../api/roomApi";
 
 function RoomsPage() {
+  const [rooms, setRooms] = useState([]);
+  const [dates, setDates] = useState({ checkIn: "", checkOut: "" });
 
-    const [rooms, setRooms] =
-        useState([]);
+  useEffect(() => {
+    loadAllRooms();
+  }, []);
 
-    useEffect(() => {
-        loadAllRooms();
-    }, []);
+  async function loadAllRooms() {
+    const data = await getAllRooms();
+    setRooms(data);
+  }
 
-    async function loadAllRooms() {
+  async function searchRooms(checkIn, checkOut) {
+    const data = await searchAvailableRooms(checkIn, checkOut);
+    setRooms(data);
+    setDates({ checkIn, checkOut });
+  }
 
-        const data =
-            await getAllRooms();
+  return (
+    <>
+      <Navbar />
 
-        setRooms(data);
-    }
-
-    async function searchRooms(
-        checkIn,
-        checkOut
-    ) {
-
-        const data =
-            await getAvailableRooms(
-                checkIn,
-                checkOut
-            );
-
-        setRooms(data);
-    }
-
-    return (
-    <div className="container py-5">
-
-        <h1 className="text-center mb-5">
-            Boutique Hotel
-        </h1>
-
-        <AvailabilitySearch
-            onSearch={searchRooms}
-        />
-
-        <RoomList rooms={rooms} />
-
-    </div>
-    );
+      <div className="w-full px-4 py-12 sm:px-6 lg:px-8">
+        <AvailabilitySearch onSearch={searchRooms} />
+        <RoomList rooms={rooms} checkIn={dates.checkIn} checkOut={dates.checkOut} />
+      </div>
+    </>
+  );
 }
 
 export default RoomsPage;
