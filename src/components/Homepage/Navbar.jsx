@@ -1,7 +1,6 @@
 import { useState } from "react";
 
-// If you use React Router: import { Link } from "react-router-dom";
-// and swap each <a href=...> for <Link to=...>.
+import { Link } from "react-router-dom";
 
 const links = [
   { label: "Home", href: "/" },
@@ -12,32 +11,40 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <nav className="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-stone-200">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <nav className="sticky top-0 z-50 bg-[#fcf7f0]/95 backdrop-blur border-b border-[#533416]/20">
+      <div className="w-full px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
-          <a href="/" className="text-xl font-semibold tracking-tight text-emerald-900">
+          <Link
+            to="/"
+            className="font-brand text-3xl font-bold text-[#533416] no-underline hover:text-[#533416]"
+            style={{ color: "#533416", textDecoration: "none" }}
+          >
             Coconut Boutique Stays
-          </a>
+          </Link>
 
           <div className="hidden md:flex items-center gap-8">
             {links.map((link) => (
-              <a
+              <Link
                 key={link.label}
-                href={link.href}
+                to={link.href}
+                style={{
+                  color: link.label === "Book your stay" ? "#ffffff" : "#607938",
+                  textDecoration: "none",
+                }}
                 className={
                   link.label === "Book your stay"
-                    ? "rounded-full bg-emerald-700 px-5 py-2 text-sm font-medium text-white hover:bg-emerald-800 transition"
-                    : "text-sm font-medium text-stone-700 hover:text-emerald-700 transition"
+                    ? "rounded-full bg-[#607938] px-5 py-2 font-script text-xl text-white no-underline hover:bg-[#607938]/90 transition"
+                    : "font-script text-2xl text-[#607938] no-underline hover:opacity-80 transition"
                 }
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </div>
 
           <button
             onClick={() => setOpen(!open)}
-            className="md:hidden p-2 text-2xl leading-none text-stone-700"
+            className="md:hidden p-2 text-2xl leading-none text-[#607938]"
             aria-label="Toggle menu"
           >
             {open ? "✕" : "☰"}
@@ -46,16 +53,17 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <div className="md:hidden border-t border-stone-200 bg-white px-4 py-3 space-y-2">
+        <div className="md:hidden border-t border-[#533416]/20 bg-[#EEDFC7] px-4 py-3 space-y-2">
           {links.map((link) => (
-            <a
+            <Link
               key={link.label}
-              href={link.href}
+              to={link.href}
               onClick={() => setOpen(false)}
-              className="block rounded-md px-3 py-2 text-stone-700 hover:bg-emerald-50 hover:text-emerald-700"
+              style={{ color: "#607938", textDecoration: "none" }}
+              className="block rounded-md px-3 py-2 font-script text-2xl no-underline text-[#607938] hover:bg-[#607938]/10 hover:text-[#607938]"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </div>
       )}
