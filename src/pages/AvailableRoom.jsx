@@ -41,8 +41,6 @@ function AvailableRooms() {
 
             <hr />
 
-            {rooms.length === 0 && (<div className="alert alert-warning">No rooms available for the selected dates.</div>)}
-
             {rooms.map(room => (
                 <div key={room.id}>
                     <h3>{room.roomName}</h3>
