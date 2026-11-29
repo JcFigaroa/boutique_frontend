@@ -26,14 +26,14 @@ function AvailabilitySearch({ onSearch, initialCheckIn = "", initialCheckOut = "
     "w-full rounded-xl border border-[#533416]/30 bg-[#EEDFC7] px-4 py-3 text-[#533416] focus:border-[#607938] focus:outline-none focus:ring-2 focus:ring-[#607938]/30";
 
   return (
-    <div className="mb-6 rounded-3xl border border-[#533416]/15 bg-[#EEDFC7] p-6 shadow-lg">
-      <h4 className="mb-5 text-2xl font-bold text-[#533416]">
+      <div className="mb-6 rounded-3xl border border-[#533416]/15 bg-[#fcf7f0] p-6 shadow-lg">
+        <h4 className="mb-5 text-2xl font-bold text-[#533416]">
         Search Available Rooms
       </h4>
 
       <div className="grid gap-4 md:grid-cols-3 md:items-end">
         <label className="block">
-          <span className="mb-1 block text-sm font-medium text-[#607938]">Check-in</span>
+          <span className="mb-1 block text-sm font-medium bg-[#fcf7f0] text-[#607938]">Check-in</span>
           <input
             className={inputClass}
             type="date"
@@ -42,12 +42,12 @@ function AvailabilitySearch({ onSearch, initialCheckIn = "", initialCheckOut = "
           />
         </label>
 
-        <label className="block">
-          <span className="mb-1 block text-sm font-medium text-[#607938]">Check-out</span>
+        <label className="block" >
+          <span className="mb-1 block text-sm font-medium text-[#607938] bg-[#fcf7f0]">Check-out</span>
           <input
             className={inputClass}
             type="date"
-            value={checkOut}
+            value={checkOut} 
             onChange={(e) => setCheckOut(e.target.value)}
           />
         </label>

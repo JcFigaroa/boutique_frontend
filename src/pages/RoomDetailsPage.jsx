@@ -89,7 +89,7 @@ function RoomDetailsPage() {
           />
         )}
 
-        <div className="rounded-3xl border border-[#533416]/15 bg-[#EEDFC7] p-8 shadow-lg">
+        <div className="rounded-3xl border border-[#533416]/15 bg-[#fcf7f0] p-8 shadow-lg">
           <h1 className="font-brand text-4xl font-bold text-[#533416]">{room.roomName}</h1>
 
           <div className="mt-4 flex flex-wrap gap-2">
