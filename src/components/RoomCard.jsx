@@ -19,7 +19,7 @@ function RoomCard({ room, checkIn, checkOut, onBook, booking }) {
   const detailsUrl = `/rooms/${room.id}${query ? `?${query}` : ""}`;
 
   return (
-    <div className="mb-6 rounded-3xl border border-[#533416]/15 bg-[#EEDFC7] p-6 shadow-lg">
+    <div className="mb-6 rounded-3xl border border-[#533416]/15 bg-[#fcf7f0] p-6 shadow-lg">
       {/* NEW: clicking the image or the name opens the details page */}
       <Link to={detailsUrl} className="block">
         {room.image && (
