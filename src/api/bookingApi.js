@@ -1,6 +1,5 @@
 // api/bookingApi.js
-
-const API_URL = "http://localhost:5267/api";
+const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:5267/api";
 
 // Your BookingController uses [Route("api/[controller]")], which becomes /api/booking
 export async function createBooking({ roomId, checkIn, checkOut }) {
