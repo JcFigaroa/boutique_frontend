@@ -19,7 +19,7 @@ function RoomCard({ room, checkIn, checkOut, onBook, booking }) {
   const detailsUrl = `/rooms/${room.id}${query ? `?${query}` : ""}`;
 
   return (
-    <div className="mb-6 rounded-3xl border border-[#533416]/15 bg-[#fcf7f0] p-6 shadow-lg">
+    <div data-cy="room-card"className="mb-6 rounded-3xl border border-[#533416]/15 bg-[#fcf7f0] p-6 shadow-lg">
       {/* NEW: clicking the image or the name opens the details page */}
       <Link to={detailsUrl} className="block">
         {room.image && (
@@ -42,7 +42,7 @@ function RoomCard({ room, checkIn, checkOut, onBook, booking }) {
         <div>
           <p className="text-2xl font-bold text-[#533416]">Total: €{totalPrice}</p>
           <p className="text-sm text-[#607938]">
-            {nights > 0 && `${nights} night${nights > 1 ? "s" : ""} × `}€{pricePerNight} per night + cleaning fee
+            {nights > 0 && `${nights} night${nights > 1 ? "s" : ""} × `}€{pricePerNight} per night + €55,00 cleaning fee
           </p>
         </div>
       ) : (

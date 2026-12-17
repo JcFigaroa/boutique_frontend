@@ -23,7 +23,7 @@ function AvailabilitySearch({ onSearch, initialCheckIn = "", initialCheckOut = "
   };
 
   const inputClass =
-    "w-full rounded-xl border border-[#533416]/30 bg-[#EEDFC7] px-4 py-3 text-[#533416] focus:border-[#607938] focus:outline-none focus:ring-2 focus:ring-[#607938]/30";
+    "w-full rounded-xl border border-[#533416]/30 bg-[#fcf7f0] px-4 py-3 text-[#533416] focus:border-[#607938] focus:outline-none focus:ring-2 focus:ring-[#607938]/30";
 
   return (
       <div className="mb-6 rounded-3xl border border-[#533416]/15 bg-[#fcf7f0] p-6 shadow-lg">
