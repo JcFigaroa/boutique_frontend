@@ -27,10 +27,10 @@ export default function Hero() {
                 Book your stay
               </a>
               <a
-                href="#rooms"
+                href="/property"
                 className="rounded-full border border-[#607938] px-6 py-3 text-sm font-medium text-[#607938] hover:bg-[#607938]/10 transition"
               >
-                Explore rooms
+                Explore Property
               </a>
             </div>
           </div>
