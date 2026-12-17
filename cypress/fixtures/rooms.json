@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "roomName": "Palm Suite",
+    "capacity": 2,
+    "price": 120,
+    "pricePerNight": 120,
+    "totalPrice": 415,
+    "image": ""
+  },
+  {
+    "id": 2,
+    "roomName": "Ocean Family Room",
+    "capacity": 4,
+    "price": 180,
+    "pricePerNight": 180,
+    "totalPrice": 595,
+    "image": ""
+  }
+]
