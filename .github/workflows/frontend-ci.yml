@@ -1,0 +1,26 @@
+# Frontend CI: checks that the site builds on every pull request to develop.
+# Deploying is done by the workflow Azure Static Web Apps adds later.
+
+name: Frontend CI
+
+on:
+  pull_request:
+    branches: [develop]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install packages
+        run: npm ci
+
+      - name: Build
+        run: npm run build
